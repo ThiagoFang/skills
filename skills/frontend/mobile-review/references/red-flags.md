@@ -138,6 +138,26 @@ Ask the broad decision before child-level decisions. If accepted, remove child f
 
 ## Severity
 
-- **Critical**: blocks mobile use or creates severe horizontal overflow.
-- **Important**: mobile remains usable but degraded.
-- **Low**: mostly mechanical cleanup with low visible impact.
+Severity is shown to the user in PT (`Crítico`, `Importante`, `Baixo`) in both the chat and the saved plan.
+
+- **Crítico**: blocks mobile use or creates severe horizontal overflow.
+- **Importante**: mobile remains usable but degraded.
+- **Baixo**: mostly mechanical cleanup with low visible impact.
+
+## Impact Phrasing
+
+Each finding carries a one-line `Impacto` written in PT, describing what the user feels on mobile today. Keep it concrete and tied to a real device when relevant. The reader is not necessarily a frontend dev.
+
+Good examples:
+
+- "cartão sai da tela no iPhone SE (320px)"
+- "iOS dá zoom no input ao focar"
+- "scroll horizontal forçado pra ler a tabela inteira"
+- "botão fica embaixo da barra do iPhone, difícil de tocar"
+- "texto longo gruda no botão sem espaço"
+
+Avoid:
+
+- Tailwind class names ("`min-w-0` ausente").
+- Internal jargon ("flex child cannot shrink").
+- Vague descriptions ("layout quebrado").
