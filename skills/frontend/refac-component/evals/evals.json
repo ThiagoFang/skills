@@ -1,0 +1,23 @@
+{
+  "skill_name": "refac-component",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "fui ver o arquivo src/components/dashboard-card.tsx e tá um lixo, ta gigante, tem 220 linhas e mistura header, gráfico, lista de transacoes recentes e action buttons no rodape. uma chamada de useDashboardData() no topo e o resto é um JSX só. me ajuda a quebrar isso decentemente",
+      "expected_output": "Skill triggers (frustration + specific component file). Walks the 5-question decompose tree starting from mental model. Reads the file and 2-3 siblings before grilling. Each Q has recommendation + rejected alternatives. Produces plan summary, then implements in dependency order, validates, and only commits with explicit user OK.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "/refac-component  app/components/UserProfile/index.tsx",
+      "expected_output": "Direct skill invocation triggers. Skill reads the file (folder with only index.tsx — anti-pattern flagged in diagnosis). Grills decomposition tree. Identifies that the folder-with-only-index is the original sin and resolves it (collapse to flat or fill folder with siblings).",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "esse SettingsPanel ta passando 7 props pra cada um dos 4 children e os children passam pra netos. tá um saco de mexer, sempre que adiciono algo tenho que editar 3 arquivos. fix",
+      "expected_output": "Skill triggers (frustration + prop drilling complaint). Diagnosis identifies prop-drilling as the primary issue, not decomposition. Walks the prop-drilling sub-tree (Q1: kind of value? Q2: where does owner live? Q3: cost shift). Produces a plan that picks the right tool (server data vs UI state vs config) instead of defaulting to Context for everything.",
+      "files": []
+    }
+  ]
+}
