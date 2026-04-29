@@ -4,4 +4,8 @@ dist
 .DS_Store
 .codex
 .system
+<<<<<<< HEAD
 grill
+=======
+settings.json
+>>>>>>> f438095 (gitignore: settings.json)
